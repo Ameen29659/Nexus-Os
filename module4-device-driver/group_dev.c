@@ -6,6 +6,7 @@
 #include <linux/device.h>
 #include <linux/uaccess.h>
 #include <linux/mutex.h>
+#include "group_ioctl.h"
 
 static int group_number = 1;
 
@@ -84,6 +85,39 @@ static ssize_t group_write(struct file *file,
     return ret;
 }
 
+static long group_ioctl(struct file *file,
+                        unsigned int cmd,
+                        unsigned long arg)
+{
+    int bytes;
+    long ret = 0;
+
+    if (mutex_lock_interruptible(&buffer_lock))
+        return -ERESTARTSYS;
+
+    switch (cmd) {
+    case GROUP_CLEAR:
+        memset(device_buffer, 0, BUFFER_SIZE);
+        data_size = 0;
+        break;
+
+    case GROUP_GET_COUNT:
+        bytes = (int)data_size;
+
+        if (copy_to_user((int __user *)arg,
+                         &bytes, sizeof(bytes)))
+            ret = -EFAULT;
+        break;
+
+    default:
+        ret = -ENOTTY;
+        break;
+    }
+
+    mutex_unlock(&buffer_lock);
+    return ret;
+}
+
 
 static const struct file_operations group_fops = {
     .owner = THIS_MODULE,
@@ -91,6 +125,7 @@ static const struct file_operations group_fops = {
     .release = group_release,
     .read = group_read,
     .write = group_write,
+    .unlocked_ioctl = group_ioctl,
     .llseek = no_llseek,
 };
 
