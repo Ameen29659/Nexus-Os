@@ -4,10 +4,65 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/ioctl.h>
-
+#include <sys/wait.h>
 #include "group_ioctl.h"
 
 #define DEVICE "/dev/group1"
+
+static int writer(const char *msg)
+{
+    int i, fd;
+    size_t len = strlen(msg);
+
+    for (i = 0; i < 100; i++) {
+        fd = open(DEVICE, O_WRONLY);
+
+        if (fd < 0) {
+            perror("writer open");
+            return 1;
+        }
+
+        if (write(fd, msg, len) != (ssize_t)len) {
+            perror("writer write");
+            close(fd);
+            return 1;
+        }
+
+        close(fd);
+    }
+
+    return 0;
+}
+
+static int concurrent_test(void)
+{
+    pid_t pid;
+    int status, result;
+
+    fflush(stdout);
+    pid = fork();
+
+    if (pid < 0) {
+        perror("fork");
+        return 1;
+    }
+
+    if (pid == 0)
+        _exit(writer("Process B"));
+
+    result = writer("Process A");
+
+    if (waitpid(pid, &status, 0) < 0)
+        return 1;
+
+    if (result || !WIFEXITED(status) ||
+        WEXITSTATUS(status) != 0)
+        return 1;
+
+    printf("[PASS] Both writers completed\n");
+
+    return 0;
+}
 
 int main(void)
 {
@@ -89,6 +144,13 @@ int main(void)
     close(fd);
 
     printf("[PASS] All basic tests passed\n");
+
+     printf("\nStarting concurrent test...\n");
+
+    if (concurrent_test() != 0) {
+        fprintf(stderr, "Concurrent test failed\n");
+        return 1;
+    }
 
     return 0;
 }
