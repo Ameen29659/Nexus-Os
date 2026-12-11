@@ -1,0 +1,4 @@
+[PASS] Empty buffer read
+[PASS] Invalid IOCTL rejected
+[PASS] Invalid memory address rejected
+[PASS] All error tests passed

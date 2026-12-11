@@ -1,0 +1,11 @@
+[PASS] Device opened
+[PASS] Buffer cleared
+[PASS] Written: 18 bytes
+Stored byte count: 18
+Read data: Hello from NexusOS
+[PASS] Read verification
+Byte count after clear: 0
+[PASS] All basic tests passed
+
+Starting concurrent test...
+[PASS] Both writers completed
