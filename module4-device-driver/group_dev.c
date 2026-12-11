@@ -4,6 +4,8 @@
 #include <linux/fs.h>
 #include <linux/cdev.h>
 #include <linux/device.h>
+#include <linux/uaccess.h>
+#include <linux/mutex.h>
 
 static int group_number = 1;
 
@@ -16,6 +18,13 @@ static struct class *group_class;
 static struct device *group_device;
 
 static char device_name[32];
+
+#define BUFFER_SIZE 2048
+
+static char device_buffer[BUFFER_SIZE];
+static size_t data_size;
+static DEFINE_MUTEX(buffer_lock);
+
 
 static int group_open(struct inode *inode,
                       struct file *file)
@@ -31,11 +40,58 @@ static int group_release(struct inode *inode,
     return 0;
 }
 
+static ssize_t group_read(struct file *file,
+                          char __user *buf,
+                          size_t count,
+                          loff_t *offset)
+{
+    ssize_t ret;
+
+    if (mutex_lock_interruptible(&buffer_lock))
+        return -ERESTARTSYS;
+
+    ret = simple_read_from_buffer(buf, count,
+                                  offset,
+                                  device_buffer,
+                                  data_size);
+
+    mutex_unlock(&buffer_lock);
+
+    return ret;
+}
+
+static ssize_t group_write(struct file *file,
+                           const char __user *buf,
+                           size_t count,
+                           loff_t *offset)
+{
+    ssize_t ret;
+
+    if (mutex_lock_interruptible(&buffer_lock))
+        return -ERESTARTSYS;
+
+    ret = simple_write_to_buffer(device_buffer,
+                                 BUFFER_SIZE,
+                                 offset, buf, count);
+
+    if (ret > 0) {
+        if (*offset > data_size)
+            data_size = *offset;
+    }
+
+    mutex_unlock(&buffer_lock);
+
+    return ret;
+}
+
 
 static const struct file_operations group_fops = {
     .owner = THIS_MODULE,
     .open = group_open,
     .release = group_release,
+    .read = group_read,
+    .write = group_write,
+    .llseek = no_llseek,
 };
 
 
