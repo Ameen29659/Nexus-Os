@@ -17,9 +17,27 @@ static struct device *group_device;
 
 static char device_name[32];
 
+static int group_open(struct inode *inode,
+                      struct file *file)
+{
+    printk(KERN_INFO "NexusOS: Device opened\n");
+    return 0;
+}
+
+static int group_release(struct inode *inode,
+                         struct file *file)
+{
+    printk(KERN_INFO "NexusOS: Device closed\n");
+    return 0;
+}
+
+
 static const struct file_operations group_fops = {
     .owner = THIS_MODULE,
+    .open = group_open,
+    .release = group_release,
 };
+
 
 static int __init group_dev_init(void)
 {
