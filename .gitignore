@@ -1,0 +1,21 @@
+# Kernel build artifacts
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
+
+# Compiled test programs
+/module4-device-driver/devtest
+/module4-device-driver/error_test
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Build directory
+/build/

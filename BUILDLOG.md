@@ -48,3 +48,43 @@ GCC, Make, Git and Pahole verified successfully.
 Commands:
 - sudo fallocate -l 4G /swapfile_nexus
 - s
+
+## Module 4 - Device Driver and I/O
+
+Date: 11 December 2026
+Developer: Ameen Bilal
+Group: 1
+
+Development kernel: 5.13.0-30-generic
+Device: /dev/group1
+Buffer capacity: 2048 bytes
+
+### Completed Implementation
+
+- Character device registration
+- Dynamic major number allocation
+- Open and release operations
+- Buffered read and write
+- Mutex synchronization
+- GROUP_CLEAR and GROUP_GET_COUNT
+- Concurrent process testing
+- Boundary and error handling tests
+
+### Test Results
+
+- Basic device operations: PASS
+- IOCTL operations: PASS
+- Two concurrent writers: PASS
+- 2048-byte capacity test: PASS
+- Overflow protection: PASS
+- Empty buffer read: PASS
+- Invalid IOCTL: PASS
+- Invalid memory address: PASS
+
+### Status
+
+Standalone Module 4 implementation tested.
+Custom kernel integration is pending.
+
+AI assistance was used during development,
+debugging, testing and documentation.
