@@ -1,0 +1,9 @@
+DOOM-CORE OS - Group 1 Scheduler Test
+Testing nice values 0, 5 and 10
+PID=2395 Nice=0 RR=0 CPU=3.31s Share=68.9%
+PID=2396 Nice=5 RR=0 CPU=1.08s Share=22.6%
+PID=2397 Nice=10 RR=0 CPU=0.37s Share=7.6%
+
+Testing SCHED_RR priorities 10 and 20
+PID=2400 Nice=0 RR=20 CPU=4.79s Share=95.9%
+PID=2399 Nice=0 RR=10 CPU=0.95s Share=19.1%
