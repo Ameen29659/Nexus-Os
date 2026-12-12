@@ -24,7 +24,22 @@ the Linux Kernel, an Open-Source Operating System.
 
 ## Project Configuration
 
-- OS Name: NexusOS
-- Group Number: Pending
-- Target Kernel Version: Pending
-- Ubuntu Platform Approval: Pending
+## Project Configuration
+
+- OS Name: DOOM-CORE OS
+- Group Number: 1
+- Linux Kernel Version: 5.15.180
+- Custom Kernel: 5.15.180-G1-DOOM-CORE
+- Development Platform: Ubuntu 20.04.4 LTS
+- Virtualization: VMware Workstation
+- SCHED_RR Time Slice: 100 ms
+- Memory Threshold: 72 MB
+- Kernel Build Status: Successfully Compiled and Booted
+
+## Group Members
+
+|     Name     |Roll Number|Assigned Modules|
+
+| Ameen Bilal | 242681 | Module 1 and 4 |
+| Ali Huzaifa | 242690 | Module 2 |
+| Ali Haider | 242801 | Module 3 |
