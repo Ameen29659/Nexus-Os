@@ -37,9 +37,6 @@ the Linux Kernel, an Open-Source Operating System.
 - Kernel Build Status: Successfully Compiled and Booted
 
 ## Group Members
-
-|     Name     |Roll Number|Assigned Modules|
-
-| Ameen Bilal | 242681 | Module 1 and 4 |
-| Ali Huzaifa | 242690 | Module 2 |
-| Ali Haider | 242801 | Module 3 |
+Ameen Bilal 242681 (module 1 and 4)
+Ali Huzaifa 242690 (module 2)
+Ali Haider 242801 (module 3)
