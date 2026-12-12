@@ -1,0 +1,20 @@
+================================
+       DOOM-CORE OS - G1
+       SYSTEM CALL TEST
+================================
+
+[PASS] System Call 449
+Process ID   : 2142
+Parent PID   : 1948
+User ID      : 1000
+Priority     : 120
+Process Name : test_syscalls
+
+[PASS] System Call 450
+Uptime       : 512 seconds
+Total RAM    : 3884 MB
+Free RAM     : 2369 MB
+CPU Cores    : 2
+Group Number : 1
+
+Both system calls passed!
