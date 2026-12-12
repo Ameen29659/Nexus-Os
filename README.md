@@ -1,4 +1,4 @@
-# NexusOS
+# DOOM-CORE OS
 
 ## Operating Systems Semester End Project
 
